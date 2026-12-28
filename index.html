@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kuko Rush">
 <meta name="theme-color" content="#59bef4"><meta name="description" content="Atrapa frutas con Kuko, esquiva peligros y supera tu récord.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Kuko Rush</title><!-- versión 6.4 -->
+<title>Kuko Rush</title><!-- versión 6.5 -->
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 :root{--t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--h:100vh}
@@ -407,8 +407,8 @@ function saveStage(n){
 function promote(){
  if(level===100){won=true;finish();return}
  if(level%5===0){
- saveStage(level+1);saves=lifelines[difficulty];
- seconds=Math.max(seconds,Math.min(120,seconds+[85,58,40,15][difficulty]))
+ // El tiempo no se repone al avanzar: solo lo dan los relojes verdes.
+ saveStage(level+1);saves=lifelines[difficulty]
  }
  level++;progress=0;trial=false;levelSign=level%10===1?2:1.1;
  if(level%10===1)bugAt=age;
